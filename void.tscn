@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://4f5irpvs43rn"]
+
+[ext_resource type="Script" uid="uid://bm6ityn20rpgl" path="res://void.gd" id="1_u8be3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kk1r"]
+size = Vector2(7966, 20)
+
+[node name="Void" type="Area2D"]
+script = ExtResource("1_u8be3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3968, 157)
+shape = SubResource("RectangleShape2D_2kk1r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

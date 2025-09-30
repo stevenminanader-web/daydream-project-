@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://balyup08voi8q"]
+
+[ext_resource type="Script" uid="uid://dxmvjhdcrhg1f" path="res://character_body_2d.gd" id="1_112p8"]
+[ext_resource type="PackedScene" uid="uid://dh4gwij2miesu" path="res://lvl_1.tscn" id="1_e2u21"]
+[ext_resource type="Texture2D" uid="uid://bxxut8rbf1y25" path="res://Character.png" id="2_e2u21"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2u21"]
+size = Vector2(49, 48)
+
+[node name="Node" type="Node"]
+
+[node name="Lvl 1" parent="." instance=ExtResource("1_e2u21")]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["player"]]
+script = ExtResource("1_112p8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(-21.6, 97.4)
+scale = Vector2(0.9, 0.9)
+shape = SubResource("RectangleShape2D_e2u21")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(-20.6, 97.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+position = Vector2(-22.8333, 98.3175)
+scale = Vector2(0.297619, 0.311791)
+texture = ExtResource("2_e2u21")
